@@ -1,0 +1,37 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div class="home-header">
+    <h1>Welcome to SmartShop</h1>
+    <p>Discover our amazing products!</p>
+</div>
+
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+        <div class="placeholder-img">No Image Available</div>
+        {% endif %}
+        <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="price">₹{{ product.price }}</p>
+            <div class="card-actions">
+                <a href="{% url 'product_detail' product.id %}" class="btn">View Details</a>
+                {% if user.is_authenticated %}
+                <form action="{% url 'add_to_cart' product.id %}" method="post" class="add-to-cart-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">Add to Cart</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary">Login to Buy</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No products available right now. Please check back later.</p>
+    {% endfor %}
+</div>
+{% endblock %}

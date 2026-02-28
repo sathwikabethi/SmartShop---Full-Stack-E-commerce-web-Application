@@ -1,0 +1,36 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>Checkout (Cash on Delivery)</h2>
+
+<div class="checkout-container">
+    <div class="order-summary">
+        <h3>Order Summary</h3>
+        <table class="summary-table">
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.product.name }} x {{ item.quantity }}</td>
+                <td>₹{{ item.total_price }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td><strong>Total amount:</strong></td>
+                <td><strong>₹{{ total }}</strong></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="checkout-form">
+        <h3>Shipping Details</h3>
+        <form action="{% url 'checkout' %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="address">Full Shipping Address:</label>
+                <textarea name="address" id="address" rows="4" required></textarea>
+            </div>
+            <p class="payment-note">Payment Method: Cash on Delivery</p>
+            <button type="submit" class="btn btn-primary btn-large">Place Order</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

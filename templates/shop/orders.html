@@ -1,0 +1,33 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>Your Order History</h2>
+
+{% if orders %}
+<div class="orders-list">
+    {% for order in orders %}
+    <div class="order-card">
+        <div class="order-header">
+            <h3>Order #{{ order.id }}</h3>
+            <span class="status badge-{{ order.status|lower }}">{{ order.status }}</span>
+        </div>
+        <p class="order-date">Placed on: {{ order.created_date|date:"F j, Y, g:i a" }}</p>
+        <div class="order-items">
+            <ul>
+                {% for item in order.items.all %}
+                <li>{{ item.quantity }}x {{ item.product.name }} - ₹{{ item.price }} each</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <p class="order-total"><strong>Total: ₹{{ order.total_price }}</strong></p>
+        <p class="order-address"><strong>Shipping Address:</strong><br>{{ order.shipping_address }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>You haven't placed any orders yet.</p>
+    <a href="{% url 'home' %}" class="btn">Start Shopping</a>
+</div>
+{% endif %}
+{% endblock %}
